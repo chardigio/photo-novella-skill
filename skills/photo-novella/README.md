@@ -10,15 +10,11 @@ This skill guides a structured creative workflow:
 2. **Character Sheets** — Generate multi-pose reference images for consistent character portrayal
 3. **Scene Generation** — Generate scene variants, iterate with editing, and assemble the final novella
 
-## Image Generation Dependency
+## Image Generation
 
-This skill calls the `nano-banana-pro` skill for image generation (Google Gemini 3 Pro Image API). Users who install this skill standalone will need to also install `nano-banana-pro` from [SkillsMP](https://skillsmp.com/skills/intellectronica-agent-skills-plugins-nano-banana-pro-skills-skill-md):
+This skill includes a bundled image generation script (`scripts/generate_image.py`) that wraps Google's Gemini 3 Pro Image API. You'll need a `GEMINI_API_KEY` environment variable set to use it.
 
-```bash
-claude install-skill https://github.com/intellectronica/agent-skills-plugins/blob/main/nano-banana-pro/skills/skill.md
-```
-
-The skill can still help with story planning (characters, sets, narrative arcs) without image generation — but won't be able to produce the actual images.
+Without an API key, the skill can still help with story planning (characters, sets, narrative arcs) — but won't be able to generate the actual images.
 
 ## Directory Structure
 

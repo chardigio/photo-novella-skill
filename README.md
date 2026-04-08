@@ -30,17 +30,11 @@ This skill guides a structured creative workflow for building visual stories:
 - **Scene generation** — Generate variants, pick favorites, and iterate with editing tools
 - **Batch generation** — Launch parallel agents for bulk scene production
 
-## Image Generation Dependency
+## Image Generation
 
-This skill calls an image generation script (`nano-banana-pro`) that wraps Google's Gemini 3 Pro Image API. If you don't already have the `nano-banana-pro` skill installed, you'll need to set one up:
+This skill includes a bundled image generation script that wraps Google's Gemini 3 Pro Image API. To generate images, you'll need a **Google Gemini API key** set as the `GEMINI_API_KEY` environment variable.
 
-1. **Install the nano-banana-pro skill** — available on [SkillsMP](https://skillsmp.com/skills/intellectronica-agent-skills-plugins-nano-banana-pro-skills-skill-md):
-   ```bash
-   claude install-skill https://github.com/intellectronica/agent-skills-plugins/blob/main/nano-banana-pro/skills/skill.md
-   ```
-2. **Get a Google Gemini API key** — the skill uses the Gemini 3 Pro Image model for text-to-image and image-to-image generation.
-
-Without an image generation skill, the photo-novella skill can still help you plan characters, sets, and narrative arcs — but won't be able to generate the actual images.
+Without an API key, the skill can still help you plan characters, sets, and narrative arcs — but won't be able to generate the actual images.
 
 ## Example Uses
 

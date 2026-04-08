@@ -22,7 +22,7 @@ For each character, collect:
 Generate a **character sheet** (multi-pose reference) for each character as a base asset:
 
 ```bash
-uv run .claude/skills/nano-banana-pro/scripts/generate_image.py \
+uv run .claude/skills/photo-novella/scripts/generate_image.py \
   --prompt "Character sheet, multiple poses and expressions: DESCRIPTION" \
   --filename "PROJECT_DIR/base_assets/CHARACTER_v1.png"
 ```
@@ -34,7 +34,7 @@ Generate 3+ variants, let user pick the best, rename to drop suffix.
 For each location in the story, collect a description and generate a background:
 
 ```bash
-uv run .claude/skills/nano-banana-pro/scripts/generate_image.py \
+uv run .claude/skills/photo-novella/scripts/generate_image.py \
   --prompt "SET DESCRIPTION, no characters, establishing shot" \
   --filename "PROJECT_DIR/base_assets/LOCATION_v1.png"
 ```
@@ -72,7 +72,7 @@ Save all the above into a `CONTEXT.md` file in the project directory. This becom
 
 1. **Generate 3+ variants** with suffix `_v1.png`, `_v2.png`, `_v3.png`:
    ```bash
-   uv run .claude/skills/nano-banana-pro/scripts/generate_image.py \
+   uv run .claude/skills/photo-novella/scripts/generate_image.py \
      --prompt "SCENE DESCRIPTION with CHARACTER PROMPT KEYWORDS" \
      --filename "PROJECT_DIR/scenes/scene_XX_vN.png"
    ```
@@ -80,7 +80,7 @@ Save all the above into a `CONTEXT.md` file in the project directory. This becom
 3. **User picks favorite** — delete the rest, rename winner (e.g. `scene_05_v2.png` → `scene_05.png`)
 4. **Iterate** — use `--input-image` to fix text, add characters, or tweak:
    ```bash
-   uv run .claude/skills/nano-banana-pro/scripts/generate_image.py \
+   uv run .claude/skills/photo-novella/scripts/generate_image.py \
      --prompt "EDITING INSTRUCTIONS" \
      --filename "PROJECT_DIR/scenes/scene_XX_edited.png" \
      --input-image "PROJECT_DIR/scenes/scene_XX.png"
@@ -114,3 +114,37 @@ project_dir/
   base_assets/        # Character sheets and background images
   scenes/             # Generated scene images
 ```
+
+## Image Generation Reference
+
+The bundled script at `.claude/skills/photo-novella/scripts/generate_image.py` wraps Google's Gemini 3 Pro Image API.
+
+### API Key
+
+The script checks for an API key in this order:
+1. `--api-key` argument
+2. `GEMINI_API_KEY` environment variable
+
+### Resolution Options
+
+- **1K** (default) — ~1024px
+- **2K** — ~2048px
+- **4K** — ~4096px
+
+When editing an existing image, the script auto-detects resolution from the input image dimensions if `--resolution` is not explicitly set.
+
+### Filename Convention
+
+Use the pattern: `{timestamp}-{descriptive-name}.png` where timestamp is `yyyy-mm-dd-hh-mm-ss`.
+
+### Editing Existing Images
+
+Use `--input-image` to modify an existing image:
+```bash
+uv run .claude/skills/photo-novella/scripts/generate_image.py \
+  --prompt "editing instructions" \
+  --filename "output.png" \
+  --input-image "path/to/input.png"
+```
+
+Always run from the user's current working directory so images are saved where the user is working.
