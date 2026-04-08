@@ -1,0 +1,20 @@
+{
+  "name": "photo-novella",
+  "version": "1.0.0",
+  "description": "Coach through creating AI-generated photo novellas and comic books — from character design and world-building through final scene assembly",
+  "author": {
+    "name": "Charlie DiGiovanna",
+    "url": "https://github.com/chardigio"
+  },
+  "repository": "https://github.com/chardigio/photo-novella-skill",
+  "license": "MIT",
+  "keywords": [
+    "photo-novella",
+    "comic-book",
+    "graphic-novel",
+    "image-generation",
+    "visual-storytelling",
+    "ai-art",
+    "character-design"
+  ]
+}
